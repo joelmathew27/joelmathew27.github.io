@@ -1,49 +1,59 @@
 import Hero from "./components/Hero";
+import ExtendedHero from "./components/ExtendedHero";
 import { ProjectsBentoGrid } from "./components/Grid";
 import { MarqueeFull } from "@/components/scrolling_cards";
-
-const resume = "/jmathew_site-resume.pdf";
-const email = "mailto:jmathew27.career@gmail.com";
+import { Links } from "@/components/Links";
 
 export default function Home() {
   return (
-    <>
-      <a className="skip-link" href="#main">Skip to content</a>
-      <header className="site-header">
-        <div className="shell header-inner">
-          <a className="wordmark" href="#top" aria-label="Joel Mathew, home">
-            <span className="monogram" aria-hidden="true">JM<span>.</span></span>
-            <span className="brand-name">Joel Mathew</span>
-          </a>
-          <nav aria-label="Main navigation" className="site-nav">
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#contact">Contact</a>
-            <a className="nav-resume" href={resume} target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden="true">↗</span></a>
-          </nav>
-        </div>
-      </header>
-      <main id="main">
-        <Hero />
+    <section>
+      {/* <section
+        className="space-y-10 p-10 md:p-8 fixed top-0 right-0 h-full"
+        //style={{ zIndex: 500, width: "120" }}
+      >
+        <Links />
+      </section> */}
+      <section className="space-y-10 p-4 fixed top-0 right-0 h-full w-48 z-50">
+  <Links />
+</section>
+
+      <section >
+      <Hero />
+      </section>
+      <section>
+      <ExtendedHero />
+      </section>
+      <section>
+      <MarqueeFull />
+      </section>
+      <section className="pb-8" style={{ background: "#012346" }}>
         <ProjectsBentoGrid />
-        <MarqueeFull />
-      </main>
-      <footer id="contact" className="site-footer">
-        <div className="shell footer-inner">
-          <div>
-            <p className="eyebrow"><span className="accent-dot" /> 03 / Contact</p>
-            <h2>Let’s connect.</h2>
-            <p>Thanks for visiting! I’d love to talk engineering, technology, or creative projects.</p>
+      </section>
+      <footer className="w-full bg-neutral-900 text-white">
+        <div className="max-w-6xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center">
+          <div className="text-center md:text-left">
+            <h2 className="text-lg font-semibold">Thanks for visiting!</h2>
+            <p className="text-sm text-left text-neutral-400">{/*new Date().getFullYear()*/}- Joel Mathew</p>
           </div>
-          <div className="footer-links">
-            <a className="button primary" href={email}>Email me <span aria-hidden="true">↗</span></a>
-            <a className="text-link" href="https://www.linkedin.com/in/joelmathew27/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-            <a className="text-link" href="https://github.com/joelmathew27" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-            <a className="text-link" href={resume} target="_blank" rel="noopener noreferrer">Résumé (PDF) <span aria-hidden="true">↗</span></a>
+          <div className="flex gap-5 pt-6">
+            <a
+              href="mailto:jmathew27.career@gmail.com"
+              className="hover:text-blue-400 transition"
+            >
+              Email
+            </a>
+            <a
+              href="./jmathew_site-resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-blue-400 transition"
+            >
+              Resume
+            </a>
           </div>
         </div>
-        <div className="shell footer-bottom"><span>© Joel Mathew</span><a href="#top">Back to top ↑</a></div>
       </footer>
-    </>
+
+    </section>
   );
 }
