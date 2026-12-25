@@ -1,37 +1,20 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-// const geistSans = Geist({
-//   variable: "--font-geist-sans",
-//   subsets: ["latin"],
-// });
-
-// const geistMono = Geist_Mono({
-//   variable: "--font-geist-mono",
-//   subsets: ["latin"],
-// });
-
-const jetBrainsMono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '700'] });
+const jetBrainsMono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "Joel Mathew",
-  description: "Joel Mathew's portfolio website.",
-  
+  title: "Joel Mathew | Engineering Portfolio",
+  description: "Texas A&M engineering student exploring embedded systems, digital electronics, cybersecurity, and software. Projects, skills, and résumé.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#012346" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body
-        className={`${jetBrainsMono.className} ${jetBrainsMono.className} antialiased`}
-      >
-        {children}
-      </body>
+      <body className={jetBrainsMono.variable}>{children}</body>
     </html>
   );
 }
